@@ -270,13 +270,24 @@ button{cursor:pointer}
 .box + .box{margin-top:13px}
 .box h3{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--navy);margin:0 0 7px}
 .box p{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
-.dl{margin:0;font-size:.9rem}
-.dl div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.dl div:last-child{border-bottom:none}
-.dl dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--muted);min-width:6.2em;padding-top:3px}
-.dl dd{margin:0}
-.dl a{color:var(--teal);text-underline-offset:3px}
+.cn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.cn a{display:flex;align-items:center;gap:13px;min-height:52px;padding:0 14px;
+  border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  color:var(--ink);text-decoration:none;font-size:.95rem;
+  transition:border-color .18s,background-color .18s}
+.cn a:hover{border-color:var(--cyan)}
+.cn__i{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:var(--muted);
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cn a:hover .cn__i{stroke:var(--cyan)}
+.cn__v{min-width:0;overflow-wrap:anywhere}
+.cn__k{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:.75rem;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cn__w{margin-left:auto;flex:0 0 auto;font-size:.75rem;font-weight:600;
+  border-radius:999px;padding:3px 10px;white-space:nowrap}
+.box p.cn__loc{display:flex;align-items:flex-start;gap:13px;margin:17px 0 0;padding-top:16px;
+  border-top:1px solid var(--line);font-size:.9rem;line-height:1.5}
+.cn__loc b{display:block;font-weight:600}
+.cn__loc .cn__i{margin-top:2px}
 
 /* ---------- pie ---------- */
 .foot{background:var(--ink);color:#93A8B7;padding:44px 0 32px;font-size:.84rem}
@@ -472,7 +483,11 @@ body{background:var(--paper);color:var(--ink)}
 .hero__note{color:rgba(255,255,255,.66)}
 .show__note{color:rgba(255,255,255,.6)}
 .slide__pie{color:rgba(255,255,255,.78)}
-.dl a,.bio__li{color:var(--link)}
+.bio__li{color:var(--link)}
+.cn__w{color:#6FD9A6;background:rgba(111,217,166,.10);border:1px solid rgba(111,217,166,.34)}
+.cn__loc{color:var(--muted)}
+.cn__loc b{color:var(--ink)}
+.cn a:hover{background:#19222E}
 .bio__li{border-bottom-color:#2E3844;min-height:44px;align-items:center;padding:0;margin-top:4px}
 .wa{background:#0E7A3E}
 .wa:hover{background:#0B6633}
@@ -503,15 +518,8 @@ body{background:var(--paper);color:var(--ink)}
 .fld input,.fld textarea,.fld select{width:100%;min-width:0}
 @media(max-width:960px){.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.f2{grid-template-columns:minmax(0,1fr)}}
-.dl dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.cn__k{display:none}.cn a{font-size:.92rem}}
 
-/* 6 · teléfonos: dos botones separados, fáciles de tocar */
-.tels{display:flex;flex-direction:column;gap:8px}
-.tels a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #2E3844;
-  border-radius:6px;text-decoration:none;color:var(--ink);transition:border-color .15s}
-.tels a:hover{border-color:var(--link)}
-.tels a{gap:12px}
-.tels small{color:var(--muted);margin-left:auto;font-size:.76rem}
 
 /* 7 · WhatsApp: botón redondo compacto y aire al final para que no tape texto */
 .wa{padding:14px;border-radius:50%}
@@ -1111,19 +1119,23 @@ html{scroll-padding-top:64px;scroll-padding-bottom:90px}
         <aside>
           <div class="box">
             <h3>Datos de contacto</h3>
-            <dl class="dl">
-              <div><dt>Correo</dt><dd><a href="mailto:contacto@criterya.com.ar">contacto@criterya.com.ar</a></dd></div>
-              <div><dt>Teléfonos</dt><dd class="tels">
-                <a href="tel:+542494614411">2494 61-4411</a>
-                <a href="tel:+542494492344">249 449-2344 <small>también WhatsApp</small></a></dd></div>
-              <div><dt>Ubicación</dt><dd>Tandil, Buenos Aires<br>
-                <span style="color:var(--muted);font-size:.86rem">Trabajo presencial y remoto</span></dd></div>
-              <div><dt>Instagram</dt><dd>
-                <a href="https://www.instagram.com/criteryatandil/" target="_blank" rel="noopener">@criteryatandil</a></dd></div>
-              <div><dt>LinkedIn</dt><dd>
-                <a href="https://www.linkedin.com/in/adrianpages/" target="_blank" rel="noopener">Adrián Pagés</a><br>
-                <a href="https://www.linkedin.com/in/mario-romano-20656624/" target="_blank" rel="noopener">Mario Romano</a></dd></div>
-            </dl>
+            <ul class="cn">
+              <li><a href="mailto:contacto@criterya.com.ar">
+                <svg class="cn__i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 7.1 8.4 5.9 8.4-5.9"/></svg><span class="cn__v">contacto@criterya.com.ar</span>
+                <span class="cn__k">Correo</span></a></li>
+              <li><a href="tel:+542494526102">
+                <svg class="cn__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h3l1.9 4.8-2.4 1.5a12.4 12.4 0 0 0 6 6l1.5-2.4L21 14.8v3A2.2 2.2 0 0 1 18.6 20 17.3 17.3 0 0 1 4 5.4 2.2 2.2 0 0 1 6.2 3Z"/></svg><span class="cn__v">249 452-6102</span>
+                <span class="cn__w">WhatsApp</span></a></li>
+              <li><a href="tel:+542494492344">
+                <svg class="cn__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h3l1.9 4.8-2.4 1.5a12.4 12.4 0 0 0 6 6l1.5-2.4L21 14.8v3A2.2 2.2 0 0 1 18.6 20 17.3 17.3 0 0 1 4 5.4 2.2 2.2 0 0 1 6.2 3Z"/></svg><span class="cn__v">249 449-2344</span>
+                <span class="cn__w">WhatsApp</span></a></li>
+              <li><a href="https://www.instagram.com/criteryatandil/" target="_blank" rel="noopener">
+                <svg class="cn__i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg><span class="cn__v">@criteryatandil</span>
+                <span class="cn__k">Instagram</span></a></li>
+            </ul>
+            <p class="cn__loc">
+              <svg class="cn__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s7-5.7 7-11.2a7 7 0 1 0-14 0c0 5.5 7 11.2 7 11.2Z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Tandil, Buenos Aires</b>Trabajo presencial y remoto</span>
+            </p>
           </div>
         </aside>
       </div>
@@ -1303,7 +1315,7 @@ document.getElementById("anio").textContent = new Date().getFullYear();
       out.className = "msg err";
       out.innerHTML = 'No se pudo enviar la consulta. Escribinos a ' +
         '<a href="mailto:' + MAIL_FALLBACK + '">' + MAIL_FALLBACK + '</a> ' +
-        'o llamanos al 2494 61-4411.' +
+        'o llamanos al 249 452-6102.' +
         (err && err.codigo ? ' <span style="opacity:.6;font-size:.82em">(' + err.codigo + ')</span>' : '');
       btn.textContent = "Reintentar envío"; btn.disabled = false;
     }
